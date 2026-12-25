@@ -75,3 +75,6 @@ if('IntersectionObserver' in window){
   document.querySelectorAll('section:not(.hero) .wrap').forEach(el=>{el.classList.add('reveal');io.observe(el)});
 }
 history_();preview();
+const tabs=document.querySelectorAll('[role=tab]');
+tabs.forEach(t=>t.onclick=()=>{tabs.forEach(x=>x.setAttribute('aria-selected',x===t));$('imsg').textContent=t.dataset.m;$('itip').textContent=t.dataset.tip});
+$('iuse').onclick=()=>{$('msg').value=$('imsg').textContent;$('msg').dispatchEvent(new Event('input'));$('generator').scrollIntoView()};
