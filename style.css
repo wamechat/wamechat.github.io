@@ -56,3 +56,5 @@ button,.fmt a{border-radius:30px}
 .scroll{overflow-x:auto}table{width:100%;min-width:480px;border-collapse:collapse;background:#fff;border-radius:18px;overflow:hidden}th,td{padding:14px;border-bottom:1px solid #e0efe6;text-align:left}td:last-child{background:#eafff0;font-weight:600}
 details{background:#fff;border:1px solid #d9eee1;border-radius:16px;padding:16px 20px;margin-bottom:10px}
 #start{background:linear-gradient(120deg,#075e54,#0d8a6a);color:#fff;text-align:center}#start .cta{background:#fff;color:var(--teal)}
+.doc{max-width:760px;margin:auto;padding:0 20px;overflow-wrap:anywhere}article.doc{padding-bottom:64px}
+.doc-head{padding:36px 0 24px;background:var(--mint)}.doc h2{font-size:1.5rem;margin-top:32px}
