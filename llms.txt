@@ -1,0 +1,25 @@
+# WA Me Chat
+
+> Free client-side WhatsApp Click to Chat (`wa.me`) link generator with pre-filled messages, formatting helpers, QR codes, bulk CSV export, and embeddable website buttons. No sign-up required.
+
+WA Me Chat (`https://wamechat.github.io/`) builds `https://wa.me/<country+number>?text=<encoded>` links directly in the browser without uploading phone numbers or messages to a server[cite: 1].
+
+## Core Features
+- [Click to Chat Generator](https://wamechat.github.io/#generator): Format country code, phone number, and optional pre-filled message with live chat preview[cite: 1].
+- [Message Templates](https://wamechat.github.io/#templates): Starter prompts for sales, booking, support, and quotes[cite: 1].
+- [Industry Ideas](https://wamechat.github.io/#industries): Preset messages and placement tips for restaurants, salons, real estate, and tutors[cite: 1].
+- [Message Formatting](https://wamechat.github.io/#format): WhatsApp markup guides for bold (`*text*`), italic (`_text_`), and strikethrough (`~text~`)[cite: 1].
+- [QR Code Generator](https://wamechat.github.io/#qr): Custom-colored PNG QR codes for print, menus, and packaging[cite: 1].
+- [Bulk Link Export](https://wamechat.github.io/#bulk): Generate personalized `wa.me` links from `number, name` lists and download as CSV[cite: 1].
+- [Website Button Code](https://wamechat.github.io/#button): Copyable HTML button snippet for embedding on web pages[cite: 1].
+- [Recent Links History](https://wamechat.github.io/#history): Local browser history of generated links[cite: 1].
+
+## Documentation & Policies
+- [How to Create a Link](https://wamechat.github.io/#how): Step-by-step setup guide[cite: 1].
+- [wa.me Link Format](https://wamechat.github.io/#guide): International digit rules and URL-encoding notes[cite: 1].
+- [Troubleshooting](https://wamechat.github.io/#mistakes): Fixes for invalid numbers, wrong recipients, and truncated messages[cite: 1].
+- [FAQ](https://wamechat.github.io/#faq): Answers on expiry, WhatsApp Business, groups, and link editing[cite: 1].
+- [Privacy Policy](https://wamechat.github.io/privacy): Browser-only processing and responsible messaging guidance[cite: 1].
+
+## Optional
+- [Open Graph Image](https://wamechat.github.io/og-image.png): 1200x630 social preview asset[cite: 1].
