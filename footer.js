@@ -1,0 +1,1 @@
+document.getElementById('site-footer').innerHTML=`<div class="wrap"><p><strong>WA Me Chat</strong>: free Click to Chat links.</p><p><a href="#generator">Create a link</a> <a href="#privacy">Privacy</a></p><p>© ${new Date().getFullYear()} WA Me Chat. Not affiliated with WhatsApp or Meta.</p></div>`;

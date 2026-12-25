@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://wamechat.github.io/sitemap.xml
