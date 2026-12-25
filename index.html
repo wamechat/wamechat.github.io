@@ -1,47 +1,466 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>wa.me Link Generator: Free WhatsApp Click to Chat</title>
-<meta name="description" content="Create free wa.me Click to Chat links with pre-filled messages, QR codes, bulk links and website buttons. No sign-up."><link rel="canonical" href="https://wamechat.github.io/"><meta name="robots" content="index,follow">
-<meta property="og:type" content="website"><meta property="og:title" content="WhatsApp Link Generator: Free wa.me Click to Chat"><meta property="og:description" content="Create free wa.me Click to Chat links with pre-filled messages, QR codes, bulk links and website buttons. No sign-up."><meta property="og:url" content="https://wamechat.github.io/">
-<meta name="twitter:card" content="summary"><meta name="theme-color" content="#075e54">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-<!-- Paste AdSense and Analytics code here -->
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "WA Me Chat", "url": "https://wamechat.github.io/", "description": "Create free wa.me Click to Chat links with pre-filled messages, QR codes, bulk links and website buttons. No sign-up.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a wa.me link?", "acceptedAnswer": {"@type": "Answer", "text": "It is WhatsApp’s Click to Chat address. Opening it starts a chat with a number without saving the contact."}}, {"@type": "Question", "name": "Is this tool free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. There is no sign-up and no limit on the links you create."}}, {"@type": "Question", "name": "Do wa.me links expire?", "acceptedAnswer": {"@type": "Answer", "text": "The link has no expiry date. It works while the number is active on WhatsApp."}}, {"@type": "Question", "name": "What number format should I use?", "acceptedAnswer": {"@type": "Answer", "text": "Country code followed by the number, with no plus sign, spaces, brackets or leading zeros."}}, {"@type": "Question", "name": "Is my number stored?", "acceptedAnswer": {"@type": "Answer", "text": "History stays in your own browser. The number is visible to anyone you share the link with."}}, {"@type": "Question", "name": "Can I create a link for a WhatsApp Business number?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The same wa.me format works for WhatsApp and WhatsApp Business numbers."}}, {"@type": "Question", "name": "Can I link to a group with wa.me?", "acceptedAnswer": {"@type": "Answer", "text": "No. Groups use separate invite links created inside WhatsApp."}}, {"@type": "Question", "name": "Can I edit a link after sharing it?", "acceptedAnswer": {"@type": "Answer", "text": "No. The number and message are part of the address, so create and share a new link."}}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://wamechat.github.io/"}]}]</script>
-<script src="header.js" defer></script><script src="footer.js" defer></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script><script src="app.js" defer></script>
-</head><body><div id="site-header"></div><main>
-<section class="hero" id="generator"><div class="wrap split">
-<div><h1>WhatsApp link generator that starts the conversation</h1><p>Turn any number into a wa.me link that opens a chat with your message already typed.</p>
-<div class="panel">
-<label for="cc">Country code</label><input id="cc" list="codes" value="92" inputmode="numeric">
-<datalist id="codes"><option value="92">Pakistan</option><option value="91">India</option><option value="1">USA / Canada</option><option value="44">UK</option><option value="971">UAE</option><option value="966">Saudi Arabia</option><option value="880">Bangladesh</option><option value="62">Indonesia</option><option value="234">Nigeria</option><option value="55">Brazil</option><option value="49">Germany</option><option value="61">Australia</option></datalist>
-<label for="phone">Phone number</label><input id="phone" type="tel" placeholder="300 1234567">
-<label for="msg">Message (optional)</label>
-<div class="fmt"><button type="button" data-w="*"><b>Bold</b></button><button type="button" data-w="_"><i>Italic</i></button><button type="button" data-w="~"><s>Strike</s></button></div>
-<textarea id="msg" rows="4"></textarea><small id="count">0 characters</small>
-<button type="button" class="btn" id="make">Create link</button><p id="status" role="status"></p>
-<div id="result" hidden><input id="link" readonly aria-label="Your link"><div class="fmt"><button type="button" id="copy">Copy link</button><a id="open" target="_blank" rel="noopener">Open chat</a><button type="button" id="share">Share</button></div></div>
-</div></div>
-<div class="phone" aria-label="Message preview"><header>Chat preview</header><div class="bubble" id="preview">Your message appears here</div></div>
-</div></section>
-<section id="templates"><div class="wrap"><h2>Start from a message template</h2><div class="grid"><button type="button" class="tpl" data-t="Hi! I’m interested in your product. Is it available?"><strong>Sales</strong><span>Hi! I’m interested in your product. Is it available?</span></button><button type="button" class="tpl" data-t="Hello, I’d like to book an appointment on "><strong>Booking</strong><span>Hello, I’d like to book an appointment on </span></button><button type="button" class="tpl" data-t="Hi, I need help with my order number "><strong>Support</strong><span>Hi, I need help with my order number </span></button><button type="button" class="tpl" data-t="Hello, please send me a price quote for "><strong>Quote</strong><span>Hello, please send me a price quote for </span></button></div></div></section>
-<div class="marquee" aria-hidden="true"><div><span>Online stores</span><span>Restaurants</span><span>Salons</span><span>Clinics</span><span>Real estate</span><span>Tutors</span><span>Freelancers</span><span>Travel agents</span><span>Online stores</span><span>Restaurants</span><span>Salons</span><span>Clinics</span><span>Real estate</span><span>Tutors</span><span>Freelancers</span><span>Travel agents</span></div></div>
-<section id="industries" class=""><div class="wrap"><h2>Ideas for your kind of business</h2><p>Pick one to see a ready message and where to share it.</p><div class="tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-m="Hi! I’d like to order for delivery. Please share today’s menu." data-tip="Add the link to table cards, flyers and your map listing.">Restaurant</button><button type="button" role="tab" aria-selected="false" data-m="Hello! I’d like to book an appointment. Which times are free this week?" data-tip="Put it in your Instagram bio so followers can book from a post.">Salon</button><button type="button" role="tab" aria-selected="false" data-m="Hi, I saw your property listing and would like to arrange a visit." data-tip="Make one link per listing so you know which property people mean.">Real estate</button><button type="button" role="tab" aria-selected="false" data-m="Hello, I’d like details about your classes, timings and fees." data-tip="Print the QR code on admission posters.">Tutor</button></div><div class="stage"><div class="bubble" id="imsg">Hi! I’d like to order for delivery. Please share today’s menu.</div><p id="itip">Add the link to table cards, flyers and your map listing.</p><button type="button" class="btn" id="iuse">Use this message</button></div></div></section>
-<section id="how"><div class="wrap"><h2>How to create a WhatsApp link</h2><ol class="grid"><li>Enter the country code and phone number.</li><li>Write the greeting your customer will send.</li><li>Create the link, then copy it or download its QR code.</li></ol></div></section>
-<section id="format"><div class="wrap split "><div><h2>Format messages before they’re sent</h2><p>Wrap text in *asterisks* for bold, _underscores_ for italic or ~tildes~ for strikethrough. The preview shows the result as you type.</p><a href="#generator">Write a message</a></div><div class="art" aria-hidden="true"><div class="bubble"><b>Order #204</b><br><i>Ready for pickup</i><br><s>Rs 1,500</s> Rs 1,200</div></div></div></section>
-<section id="qr"><div class="wrap split flip"><div><h2>QR code for your WhatsApp chat</h2><p>Print it on menus, packaging or business cards. Create a link first, pick a colour, then download the PNG.</p><label for="color">QR colour</label><input type="color" id="color" value="#075e54"><button type="button" class="btn" id="dl" disabled>Download QR code</button></div><div class="art" aria-hidden="true"><div id="qrbox">Your QR code appears here</div></div></div></section>
-<section id="bulk"><div class="wrap"><h2>Bulk wa.me link generator</h2><p>One contact per line as <code>number, name</code>. Include the country code. Use {name} in your message above to personalise each link.</p><textarea id="list" rows="5" aria-label="Contact list" placeholder="923001234567, Sara"></textarea><button type="button" class="btn" id="bulkbtn">Download CSV</button><p id="bstatus" role="status"></p></div></section>
-<section id="button"><div class="wrap"><h2>WhatsApp button for your website</h2><label for="label">Button text</label><input id="label" value="Chat on WhatsApp"><p>Create a link above, then copy this code into your page.</p><textarea id="code" rows="4" readonly aria-label="Button code"></textarea><button type="button" class="btn" id="copycode">Copy code</button></div></section>
-<section id="history"><div class="wrap"><h2>Your recent links</h2><ul id="hist"></ul><button type="button" class="btn" id="clear">Clear history</button></div></section>
-<section id="writing" class=""><div class="wrap"><div class="split flip"><div><h2>Write openers that get replies</h2><p>The pre-filled message is the customer’s first line, so write it in their voice.</p><ul class="ticks"><li>Name the product or service.</li><li>Ask one clear question.</li><li>Keep it to two or three lines.</li><li>Leave a blank for details such as a date or order number.</li></ul></div><div class="art scene" aria-hidden="true"><div class="bubble in-msg">info?</div><div class="bubble">Hi! Is the blue kurta available in medium?</div><div class="bubble in-msg">Yes, it is. Shall I reserve one? 😊</div></div></div></div></section>
-<section id="share" class=""><div class="wrap"><div class="split "><div><h2>Where to put your link</h2><p>Place it wherever someone might have a question.</p></div><div class="art scene" aria-hidden="true"><div class="tiles"><span>📸 Social bio</span><span>✉️ Email signature</span><span>🧾 Invoices</span><span>📦 Packaging</span><span>🗺️ Map listing</span><span>🌐 Website</span></div></div></div></div></section>
-<section id="uses"><div class="wrap split "><div><h2>Built for small businesses</h2><p>Online shops can put an order link in their Instagram bio. Clinics and salons can take bookings from a poster. Teachers can share one link for admissions questions.</p></div><div class="art" aria-hidden="true"><svg viewBox="0 0 200 150"><path d="M25 60h150v80H25z" fill="#fff" stroke="#075e54" stroke-width="4"/><path d="M15 60 35 20h130l20 40z" fill="#25d366"/><path d="M45 85h45v55H45z" fill="#ffd166"/><path d="M108 85h50v32h-30l-12 12v-12h-8z" fill="#d9fdd3" stroke="#075e54" stroke-width="3"/></svg></div></div></section>
-<section id="features"><div class="wrap"><h2>What you can do</h2><div class="grid"><article><h3>Pre-filled messages</h3><p>Emoji, line breaks and any language are encoded correctly.</p></article><article><h3>QR codes</h3><p>Download a PNG in your own colour.</p></article><article><h3>Bulk links</h3><p>Export a whole contact list to CSV.</p></article><article><h3>No account</h3><p>Links are built in your browser.</p></article></div></div></section>
-<section id="guide"><div class="wrap"><h2>wa.me link format</h2><p><code>https://wa.me/923001234567?text=Hello%20there</code></p><p>The digits are the full international number. Everything after <code>?text=</code> is the URL-encoded message. Leading zeros and the plus sign must be removed.</p></div></section>
-<section id="compare" class=""><div class="wrap"><h2>Sharing a number or sharing a link</h2><div class="scroll"><table><tr><th></th><th>Plain number</th><th>wa.me link</th></tr><tr><th>Customer saves your number first</th><td>Yes</td><td>No</td></tr><tr><th>Message is already typed</th><td>No</td><td>Yes</td></tr><tr><th>Works from a poster via QR</th><td>No</td><td>Yes</td></tr><tr><th>Works from a website button</th><td>No</td><td>Yes</td></tr></table></div></div></section>
-<section id="mistakes" class=""><div class="wrap"><h2>Fix a link that doesn’t work</h2><div class="grid"><article><h3>Invalid number</h3><p>Check the country code and remove any leading zero.</p></article><article><h3>Wrong person</h3><p>Open the chat yourself before printing or sharing.</p></article><article><h3>Message cut off</h3><p>Characters such as &amp; and # must be encoded. This generator does it for you.</p></article></div></div></section>
-<section id="privacy"><div class="wrap"><h2>Privacy and responsible use</h2><p>This page doesn’t upload your numbers or messages to us. Only message people who expect to hear from you, since unsolicited bulk messaging can get an account banned. <a href="/privacy">Read the privacy policy</a>.</p></div></section>
-<section id="faq"><div class="wrap"><h2>Frequently asked questions</h2><details><summary>What is a wa.me link?</summary><p>It is WhatsApp’s Click to Chat address. Opening it starts a chat with a number without saving the contact.</p></details><details><summary>Is this tool free?</summary><p>Yes. There is no sign-up and no limit on the links you create.</p></details><details><summary>Do wa.me links expire?</summary><p>The link has no expiry date. It works while the number is active on WhatsApp.</p></details><details><summary>What number format should I use?</summary><p>Country code followed by the number, with no plus sign, spaces, brackets or leading zeros.</p></details><details><summary>Is my number stored?</summary><p>History stays in your own browser. The number is visible to anyone you share the link with.</p></details><details><summary>Can I create a link for a WhatsApp Business number?</summary><p>Yes. The same wa.me format works for WhatsApp and WhatsApp Business numbers.</p></details><details><summary>Can I link to a group with wa.me?</summary><p>No. Groups use separate invite links created inside WhatsApp.</p></details><details><summary>Can I edit a link after sharing it?</summary><p>No. The number and message are part of the address, so create and share a new link.</p></details></div></section>
-<section id="start" class="band"><div class="wrap"><h2>Your next customer is one tap away</h2><p>Create your link and QR code now.</p><a class="cta" href="#generator">Create my link</a></div></section>
-</main><div id="site-footer"></div></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>wa.me Link Generator: Free WhatsApp Click to Chat</title>
+  <meta name="description" content="Create free wa.me Click to Chat links with pre-filled messages, QR codes, bulk links and website buttons. No sign-up.">
+  <meta name="keywords" content="wa.me link generator, WhatsApp click to chat, WhatsApp link maker, WhatsApp QR code generator, bulk WhatsApp links">
+  <meta name="author" content="WA Me Chat">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+  <meta name="googlebot" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+  <link rel="canonical" href="https://wamechat.github.io/">
+
+  <!-- Icons & Theme -->
+  <link rel="icon" href="https://wamechat.github.io/favicon.ico" sizes="any">
+  <link rel="icon" href="https://wamechat.github.io/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="https://wamechat.github.io/apple-touch-icon.png">
+  <meta name="theme-color" content="#075e54">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="WA Me Chat">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="wa.me Link Generator: Free WhatsApp Click to Chat">
+  <meta property="og:description" content="Create free wa.me Click to Chat links with pre-filled messages, QR codes, bulk links and website buttons. No sign-up.">
+  <meta property="og:url" content="https://wamechat.github.io/">
+  <meta property="og:image" content="https://wamechat.github.io/og-image.png">
+  <meta property="og:image:secure_url" content="https://wamechat.github.io/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="WA Me Chat — Free wa.me WhatsApp link generator with pre-filled messages and QR codes">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="wa.me Link Generator: Free WhatsApp Click to Chat">
+  <meta name="twitter:description" content="Create free wa.me Click to Chat links with pre-filled messages, QR codes, bulk links and website buttons. No sign-up.">
+  <meta name="twitter:url" content="https://wamechat.github.io/">
+  <meta name="twitter:image" content="https://wamechat.github.io/og-image.png">
+  <meta name="twitter:image:alt" content="WA Me Chat — Free wa.me WhatsApp link generator with pre-filled messages and QR codes">
+
+  <!-- Performance Hints & Styles -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Paste AdSense and Analytics code here -->
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">[
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "WA Me Chat",
+      "url": "https://wamechat.github.io/",
+      "inLanguage": "en"
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "WA Me Chat",
+      "url": "https://wamechat.github.io/",
+      "image": "https://wamechat.github.io/og-image.png",
+      "description": "Create free wa.me Click to Chat links with pre-filled messages, QR codes, bulk links and website buttons. No sign-up.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is a wa.me link?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is WhatsApp’s Click to Chat address. Opening it starts a chat with a number without saving the contact."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is this tool free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. There is no sign-up and no limit on the links you create."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do wa.me links expire?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The link has no expiry date. It works while the number is active on WhatsApp."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What number format should I use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Country code followed by the number, with no plus sign, spaces, brackets or leading zeros."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is my number stored?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "History stays in your own browser. The number is visible to anyone you share the link with."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I create a link for a WhatsApp Business number?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The same wa.me format works for WhatsApp and WhatsApp Business numbers."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I link to a group with wa.me?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Groups use separate invite links created inside WhatsApp."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I edit a link after sharing it?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The number and message are part of the address, so create and share a new link."
+          }
+        }
+      ]
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://wamechat.github.io/"
+        }
+      ]
+    }
+  ]</script>
+
+  <script src="header.js" defer></script>
+  <script src="footer.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+  <main>
+    <section class="hero" id="generator" aria-labelledby="hero-heading">
+      <div class="wrap split">
+        <div>
+          <h1 id="hero-heading">WhatsApp link generator that starts the conversation</h1>
+          <p>Turn any number into a wa.me link that opens a chat with your message already typed.</p>
+          <div class="panel">
+            <label for="cc">Country code</label>
+            <input id="cc" list="codes" value="92" inputmode="numeric">
+            <datalist id="codes">
+              <option value="92">Pakistan</option>
+              <option value="91">India</option>
+              <option value="1">USA / Canada</option>
+              <option value="44">UK</option>
+              <option value="971">UAE</option>
+              <option value="966">Saudi Arabia</option>
+              <option value="880">Bangladesh</option>
+              <option value="62">Indonesia</option>
+              <option value="234">Nigeria</option>
+              <option value="55">Brazil</option>
+              <option value="49">Germany</option>
+              <option value="61">Australia</option>
+            </datalist>
+            <label for="phone">Phone number</label>
+            <input id="phone" type="tel" placeholder="300 1234567" autocomplete="tel-national">
+            <label for="msg">Message (optional)</label>
+            <div class="fmt">
+              <button type="button" data-w="*"><b>Bold</b></button>
+              <button type="button" data-w="_"><i>Italic</i></button>
+              <button type="button" data-w="~"><s>Strike</s></button>
+            </div>
+            <textarea id="msg" rows="4"></textarea>
+            <small id="count">0 characters</small>
+            <button type="button" class="btn" id="make">Create link</button>
+            <p id="status" role="status"></p>
+            <div id="result" hidden>
+              <input id="link" readonly aria-label="Your link">
+              <div class="fmt">
+                <button type="button" id="copy">Copy link</button>
+                <a id="open" target="_blank" rel="noopener noreferrer">Open chat</a>
+                <button type="button" id="share">Share</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <aside class="phone" aria-label="Message preview">
+          <header>Chat preview</header>
+          <div class="bubble" id="preview">Your message appears here</div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="templates" aria-labelledby="templates-heading">
+      <div class="wrap">
+        <h2 id="templates-heading">Start from a message template</h2>
+        <div class="grid">
+          <button type="button" class="tpl" data-t="Hi! I’m interested in your product. Is it available?"><strong>Sales</strong><span>Hi! I’m interested in your product. Is it available?</span></button>
+          <button type="button" class="tpl" data-t="Hello, I’d like to book an appointment on "><strong>Booking</strong><span>Hello, I’d like to book an appointment on </span></button>
+          <button type="button" class="tpl" data-t="Hi, I need help with my order number "><strong>Support</strong><span>Hi, I need help with my order number </span></button>
+          <button type="button" class="tpl" data-t="Hello, please send me a price quote for "><strong>Quote</strong><span>Hello, please send me a price quote for </span></button>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div>
+        <span>Online stores</span><span>Restaurants</span><span>Salons</span><span>Clinics</span><span>Real estate</span><span>Tutors</span><span>Freelancers</span><span>Travel agents</span>
+        <span>Online stores</span><span>Restaurants</span><span>Salons</span><span>Clinics</span><span>Real estate</span><span>Tutors</span><span>Freelancers</span><span>Travel agents</span>
+      </div>
+    </div>
+
+    <section id="industries" aria-labelledby="industries-heading">
+      <div class="wrap">
+        <h2 id="industries-heading">Ideas for your kind of business</h2>
+        <p>Pick one to see a ready message and where to share it.</p>
+        <div class="tabs" role="tablist">
+          <button type="button" role="tab" aria-selected="true" data-m="Hi! I’d like to order for delivery. Please share today’s menu." data-tip="Add the link to table cards, flyers and your map listing.">Restaurant</button>
+          <button type="button" role="tab" aria-selected="false" data-m="Hello! I’d like to book an appointment. Which times are free this week?" data-tip="Put it in your Instagram bio so followers can book from a post.">Salon</button>
+          <button type="button" role="tab" aria-selected="false" data-m="Hi, I saw your property listing and would like to arrange a visit." data-tip="Make one link per listing so you know which property people mean.">Real estate</button>
+          <button type="button" role="tab" aria-selected="false" data-m="Hello, I’d like details about your classes, timings and fees." data-tip="Print the QR code on admission posters.">Tutor</button>
+        </div>
+        <div class="stage">
+          <div class="bubble" id="imsg">Hi! I’d like to order for delivery. Please share today’s menu.</div>
+          <p id="itip">Add the link to table cards, flyers and your map listing.</p>
+          <button type="button" class="btn" id="iuse">Use this message</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="how" aria-labelledby="how-heading">
+      <div class="wrap">
+        <h2 id="how-heading">How to create a WhatsApp link</h2>
+        <ol class="grid">
+          <li>Enter the country code and phone number.</li>
+          <li>Write the greeting your customer will send.</li>
+          <li>Create the link, then copy it or download its QR code.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="format" aria-labelledby="format-heading">
+      <div class="wrap split">
+        <div>
+          <h2 id="format-heading">Format messages before they’re sent</h2>
+          <p>Wrap text in *asterisks* for bold, _underscores_ for italic or ~tildes~ for strikethrough. The preview shows the result as you type.</p>
+          <a href="#generator">Write a message</a>
+        </div>
+        <div class="art" aria-hidden="true">
+          <div class="bubble"><b>Order #204</b><br><i>Ready for pickup</i><br><s>Rs 1,500</s> Rs 1,200</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="qr" aria-labelledby="qr-heading">
+      <div class="wrap split flip">
+        <div>
+          <h2 id="qr-heading">QR code for your WhatsApp chat</h2>
+          <p>Print it on menus, packaging or business cards. Create a link first, pick a colour, then download the PNG.</p>
+          <label for="color">QR colour</label>
+          <input type="color" id="color" value="#075e54">
+          <button type="button" class="btn" id="dl" disabled>Download QR code</button>
+        </div>
+        <div class="art" aria-hidden="true">
+          <div id="qrbox">Your QR code appears here</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="bulk" aria-labelledby="bulk-heading">
+      <div class="wrap">
+        <h2 id="bulk-heading">Bulk wa.me link generator</h2>
+        <p>One contact per line as <code>number, name</code>. Include the country code. Use {name} in your message above to personalise each link.</p>
+        <textarea id="list" rows="5" aria-label="Contact list" placeholder="923001234567, Sara"></textarea>
+        <button type="button" class="btn" id="bulkbtn">Download CSV</button>
+        <p id="bstatus" role="status"></p>
+      </div>
+    </section>
+
+    <section id="button" aria-labelledby="button-heading">
+      <div class="wrap">
+        <h2 id="button-heading">WhatsApp button for your website</h2>
+        <label for="label">Button text</label>
+        <input id="label" value="Chat on WhatsApp">
+        <p>Create a link above, then copy this code into your page.</p>
+        <textarea id="code" rows="4" readonly aria-label="Button code"></textarea>
+        <button type="button" class="btn" id="copycode">Copy code</button>
+      </div>
+    </section>
+
+    <section id="history" aria-labelledby="history-heading">
+      <div class="wrap">
+        <h2 id="history-heading">Your recent links</h2>
+        <ul id="hist"></ul>
+        <button type="button" class="btn" id="clear">Clear history</button>
+      </div>
+    </section>
+
+    <section id="writing" aria-labelledby="writing-heading">
+      <div class="wrap">
+        <div class="split flip">
+          <div>
+            <h2 id="writing-heading">Write openers that get replies</h2>
+            <p>The pre-filled message is the customer’s first line, so write it in their voice.</p>
+            <ul class="ticks">
+              <li>Name the product or service.</li>
+              <li>Ask one clear question.</li>
+              <li>Keep it to two or three lines.</li>
+              <li>Leave a blank for details such as a date or order number.</li>
+            </ul>
+          </div>
+          <div class="art scene" aria-hidden="true">
+            <div class="bubble in-msg">info?</div>
+            <div class="bubble">Hi! Is the blue kurta available in medium?</div>
+            <div class="bubble in-msg">Yes, it is. Shall I reserve one? 😊</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="share" aria-labelledby="share-heading">
+      <div class="wrap">
+        <div class="split">
+          <div>
+            <h2 id="share-heading">Where to put your link</h2>
+            <p>Place it wherever someone might have a question.</p>
+          </div>
+          <div class="art scene" aria-hidden="true">
+            <div class="tiles">
+              <span>📸 Social bio</span><span>✉️ Email signature</span><span>🧾 Invoices</span>
+              <span>📦 Packaging</span><span>🗺️ Map listing</span><span>🌐 Website</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="uses" aria-labelledby="uses-heading">
+      <div class="wrap split">
+        <div>
+          <h2 id="uses-heading">Built for small businesses</h2>
+          <p>Online shops can put an order link in their Instagram bio. Clinics and salons can take bookings from a poster. Teachers can share one link for admissions questions.</p>
+        </div>
+        <div class="art" aria-hidden="true">
+          <svg viewBox="0 0 200 150" role="img" aria-label="Small business storefront illustration">
+            <path d="M25 60h150v80H25z" fill="#fff" stroke="#075e54" stroke-width="4"/>
+            <path d="M15 60 35 20h130l20 40z" fill="#25d366"/>
+            <path d="M45 85h45v55H45z" fill="#ffd166"/>
+            <path d="M108 85h50v32h-30l-12 12v-12h-8z" fill="#d9fdd3" stroke="#075e54" stroke-width="3"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" aria-labelledby="features-heading">
+      <div class="wrap">
+        <h2 id="features-heading">What you can do</h2>
+        <div class="grid">
+          <article><h3>Pre-filled messages</h3><p>Emoji, line breaks and any language are encoded correctly.</p></article>
+          <article><h3>QR codes</h3><p>Download a PNG in your own colour.</p></article>
+          <article><h3>Bulk links</h3><p>Export a whole contact list to CSV.</p></article>
+          <article><h3>No account</h3><p>Links are built in your browser.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="guide" aria-labelledby="guide-heading">
+      <div class="wrap">
+        <h2 id="guide-heading">wa.me link format</h2>
+        <p><code>https://wa.me/923001234567?text=Hello%20there</code></p>
+        <p>The digits are the full international number. Everything after <code>?text=</code> is the URL-encoded message. Leading zeros and the plus sign must be removed.</p>
+      </div>
+    </section>
+
+    <section id="compare" aria-labelledby="compare-heading">
+      <div class="wrap">
+        <h2 id="compare-heading">Sharing a number or sharing a link</h2>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Feature</th>
+                <th scope="col">Plain number</th>
+                <th scope="col">wa.me link</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Customer saves your number first</th><td>Yes</td><td>No</td></tr>
+              <tr><th scope="row">Message is already typed</th><td>No</td><td>Yes</td></tr>
+              <tr><th scope="row">Works from a poster via QR</th><td>No</td><td>Yes</td></tr>
+              <tr><th scope="row">Works from a website button</th><td>No</td><td>Yes</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="mistakes" aria-labelledby="mistakes-heading">
+      <div class="wrap">
+        <h2 id="mistakes-heading">Fix a link that doesn’t work</h2>
+        <div class="grid">
+          <article><h3>Invalid number</h3><p>Check the country code and remove any leading zero.</p></article>
+          <article><h3>Wrong person</h3><p>Open the chat yourself before printing or sharing.</p></article>
+          <article><h3>Message cut off</h3><p>Characters such as &amp; and # must be encoded. This generator does it for you.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="privacy" aria-labelledby="privacy-heading">
+      <div class="wrap">
+        <h2 id="privacy-heading">Privacy and responsible use</h2>
+        <p>This page doesn’t upload your numbers or messages to us. Only message people who expect to hear from you, since unsolicited bulk messaging can get an account banned. <a href="/privacy">Read the privacy policy</a>.</p>
+      </div>
+    </section>
+
+    <section id="faq" aria-labelledby="faq-heading">
+      <div class="wrap">
+        <h2 id="faq-heading">Frequently asked questions</h2>
+        <details><summary>What is a wa.me link?</summary><p>It is WhatsApp’s Click to Chat address. Opening it starts a chat with a number without saving the contact.</p></details>
+        <details><summary>Is this tool free?</summary><p>Yes. There is no sign-up and no limit on the links you create.</p></details>
+        <details><summary>Do wa.me links expire?</summary><p>The link has no expiry date. It works while the number is active on WhatsApp.</p></details>
+        <details><summary>What number format should I use?</summary><p>Country code followed by the number, with no plus sign, spaces, brackets or leading zeros.</p></details>
+        <details><summary>Is my number stored?</summary><p>History stays in your own browser. The number is visible to anyone you share the link with.</p></details>
+        <details><summary>Can I create a link for a WhatsApp Business number?</summary><p>Yes. The same wa.me format works for WhatsApp and WhatsApp Business numbers.</p></details>
+        <details><summary>Can I link to a group with wa.me?</summary><p>No. Groups use separate invite links created inside WhatsApp.</p></details>
+        <details><summary>Can I edit a link after sharing it?</summary><p>No. The number and message are part of the address, so create and share a new link.</p></details>
+      </div>
+    </section>
+
+    <section id="start" class="band" aria-labelledby="start-heading">
+      <div class="wrap">
+        <h2 id="start-heading">Your next customer is one tap away</h2>
+        <p>Create your link and QR code now.</p>
+        <a class="cta" href="#generator">Create my link</a>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+</body>
+</html>
