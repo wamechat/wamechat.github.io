@@ -141,6 +141,22 @@
             "@type": "Answer",
             "text": "No. The number and message are part of the address, so create and share a new link."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use a wa.me link in an email or SMS?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. It is a normal web address, so it works in email, SMS, social posts and printed QR codes as long as the reader opens it on a device with WhatsApp installed."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is there a limit on the pre-filled message length?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "WhatsApp accepts long messages, but two or three lines are easier to read and usually get more replies. Very long text also makes the link awkward to print or paste."
+          }
         }
       ]
     },
@@ -171,6 +187,12 @@
         <div>
           <h1 id="hero-heading">WhatsApp link generator that starts the conversation</h1>
           <p>Turn any number into a wa.me link that opens a chat with your message already typed.</p>
+          <p>Shops, clinics, tutors and freelancers use a Click to Chat link so customers never have to save a number first. Paste the number, write the greeting, and the tool builds a link you can share in a bio, a poster or a QR code. Everything runs in your browser — no account, no sign-up and no limit on how many links you create.</p>
+          <ul class="ticks">
+            <li>Works with WhatsApp and WhatsApp Business numbers</li>
+            <li>Free unlimited links, QR codes and bulk exports</li>
+            <li>Messages in any language, with emoji and line breaks</li>
+          </ul>
           <div class="panel">
             <label for="cc">Country code</label>
             <input id="cc" list="codes" value="92" inputmode="numeric">
@@ -220,6 +242,7 @@
     <section id="templates" aria-labelledby="templates-heading">
       <div class="wrap">
         <h2 id="templates-heading">Start from a message template</h2>
+        <p>Not sure what to write? Pick a template, edit it into your own words and it drops straight into the generator above. The pre-filled message is the customer’s first line, so a short and specific opener gets a much faster reply than a plain “Hi”. Each template below is written to sound like the buyer, not like a business advert.</p>
         <div class="grid">
           <button type="button" class="tpl" data-t="Hi! I’m interested in your product. Is it available?"><strong>Sales</strong><span>Hi! I’m interested in your product. Is it available?</span></button>
           <button type="button" class="tpl" data-t="Hello, I’d like to book an appointment on "><strong>Booking</strong><span>Hello, I’d like to book an appointment on </span></button>
@@ -239,7 +262,7 @@
     <section id="industries" aria-labelledby="industries-heading">
       <div class="wrap">
         <h2 id="industries-heading">Ideas for your kind of business</h2>
-        <p>Pick one to see a ready message and where to share it.</p>
+        <p>Pick one to see a ready message and where to share it. These examples work for small businesses that answer the same few questions all day — delivery times, appointment slots, viewing dates and class fees. Copy the wording, swap in your own details and you have a link that saves the customer from typing anything.</p>
         <div class="tabs" role="tablist">
           <button type="button" role="tab" aria-selected="true" data-m="Hi! I’d like to order for delivery. Please share today’s menu." data-tip="Add the link to table cards, flyers and your map listing.">Restaurant</button>
           <button type="button" role="tab" aria-selected="false" data-m="Hello! I’d like to book an appointment. Which times are free this week?" data-tip="Put it in your Instagram bio so followers can book from a post.">Salon</button>
@@ -262,6 +285,8 @@
           <li>Write the greeting your customer will send.</li>
           <li>Create the link, then copy it or download its QR code.</li>
         </ol>
+        <p>The whole process takes under a minute. Type the country code without a plus sign, then the local number without the leading zero — for example, a Pakistani mobile written as 0300 1234567 becomes <code>923001234567</code>. Add a greeting if you want the chat to open with the first line already typed, then press “Create link”.</p>
+        <p>Before you print or post the link, open the chat yourself on a phone. That single check confirms the number is on WhatsApp and that the message reads the way you intended. If you plan to use the link on a poster, download the QR code in the same visit so both versions carry the identical message.</p>
       </div>
     </section>
 
@@ -270,6 +295,7 @@
         <div>
           <h2 id="format-heading">Format messages before they’re sent</h2>
           <p>Wrap text in *asterisks* for bold, _underscores_ for italic or ~tildes~ for strikethrough. The preview shows the result as you type.</p>
+          <p>WhatsApp keeps this formatting on the receiving phone, so a bold order number or a struck-through old price is read exactly as you see it here. You can also add emoji, line breaks and text in any language — the generator encodes everything for the link, including characters such as <code>&amp;</code> and <code>#</code> that would otherwise break the address.</p>
           <a href="#generator">Write a message</a>
         </div>
         <div class="art" aria-hidden="true">
@@ -283,6 +309,7 @@
         <div>
           <h2 id="qr-heading">QR code for your WhatsApp chat</h2>
           <p>Print it on menus, packaging or business cards. Create a link first, pick a colour, then download the PNG.</p>
+          <p>A QR code is the fastest way to move a conversation from the physical world to the phone. Someone who scans it never has to type a number or save a contact — the chat opens with your message already waiting. Keep the code at least two centimetres wide, leave a quiet border around it and match the colour to your brand so it still scans on a dark background.</p>
           <label for="color">QR colour</label>
           <input type="color" id="color" value="#075e54">
           <button type="button" class="btn" id="dl" disabled>Download QR code</button>
@@ -297,6 +324,7 @@
       <div class="wrap">
         <h2 id="bulk-heading">Bulk wa.me link generator</h2>
         <p>One contact per line as <code>number, name</code>. Include the country code. Use {name} in your message above to personalise each link.</p>
+        <p>This is useful when you have a list of customers and want a separate link for each one — a delivery update, a booking reminder or an invoice follow-up. The generator swaps <code>{name}</code> for the contact’s name and writes every link into a CSV file you can open in Excel or Google Sheets. Nothing is uploaded anywhere; the file is built and downloaded on your own device.</p>
         <textarea id="list" rows="5" aria-label="Contact list" placeholder="923001234567, Sara"></textarea>
         <button type="button" class="btn" id="bulkbtn">Download CSV</button>
         <p id="bstatus" role="status"></p>
@@ -309,6 +337,7 @@
         <label for="label">Button text</label>
         <input id="label" value="Chat on WhatsApp">
         <p>Create a link above, then copy this code into your page.</p>
+        <p>The snippet is plain HTML, so it works in WordPress, Shopify, Wix, Blogger and any hand-coded site. Change the button text to match your offer — “Ask about delivery”, “Book a table”, “Get a quote” — and the click still opens the same chat. Put the button on product pages, in a sticky footer or beside your contact form, where visitors are most likely to have a question.</p>
         <textarea id="code" rows="4" readonly aria-label="Button code"></textarea>
         <button type="button" class="btn" id="copycode">Copy code</button>
       </div>
@@ -317,6 +346,7 @@
     <section id="history" aria-labelledby="history-heading">
       <div class="wrap">
         <h2 id="history-heading">Your recent links</h2>
+        <p>Every link you create is listed here so you can copy it again without retyping the number. The list is stored only in this browser and disappears when you clear it or switch device.</p>
         <ul id="hist"></ul>
         <button type="button" class="btn" id="clear">Clear history</button>
       </div>
@@ -334,6 +364,7 @@
               <li>Keep it to two or three lines.</li>
               <li>Leave a blank for details such as a date or order number.</li>
             </ul>
+            <p>A good opener does one job: it tells you what the person wants before you reply. “Hi! Is the blue kurta available in medium?” is easy to answer. “Hi” on its own starts a five-message conversation just to reach the same point. Leave a trailing space after words like “order number” so the customer can type the detail without deleting your text.</p>
           </div>
           <div class="art scene" aria-hidden="true">
             <div class="bubble in-msg">info?</div>
@@ -350,6 +381,7 @@
           <div>
             <h2 id="share-heading">Where to put your link</h2>
             <p>Place it wherever someone might have a question.</p>
+            <p>The best spot is the one a customer sees at the moment they decide to ask. That is usually an Instagram or TikTok bio, a product page, an invoice footer, a delivery note or the front of a shop. One link in three or four of these places will bring more chats than ten links hidden in one corner of a website. Use the same link everywhere so you can tell which channel is working.</p>
           </div>
           <div class="art scene" aria-hidden="true">
             <div class="tiles">
@@ -366,6 +398,7 @@
         <div>
           <h2 id="uses-heading">Built for small businesses</h2>
           <p>Online shops can put an order link in their Instagram bio. Clinics and salons can take bookings from a poster. Teachers can share one link for admissions questions.</p>
+          <p>Any business that answers the same questions every day benefits from a Click to Chat link. A bakery can take pre-orders from a menu QR code, a repair shop can collect photos of a fault before the customer arrives, and a tutor can send a link to parents who want fee details. Because the greeting arrives already written, the first reply is faster and you spend less time asking what the customer needs.</p>
         </div>
         <div class="art" aria-hidden="true">
           <svg viewBox="0 0 200 150" role="img" aria-label="Small business storefront illustration">
@@ -382,10 +415,10 @@
       <div class="wrap">
         <h2 id="features-heading">What you can do</h2>
         <div class="grid">
-          <article><h3>Pre-filled messages</h3><p>Emoji, line breaks and any language are encoded correctly.</p></article>
-          <article><h3>QR codes</h3><p>Download a PNG in your own colour.</p></article>
-          <article><h3>Bulk links</h3><p>Export a whole contact list to CSV.</p></article>
-          <article><h3>No account</h3><p>Links are built in your browser.</p></article>
+          <article><h3>Pre-filled messages</h3><p>Emoji, line breaks and any language are encoded correctly. Bold, italic and strikethrough formatting carries through to the chat exactly as shown in the preview.</p></article>
+          <article><h3>QR codes</h3><p>Download a PNG in your own colour and print it on menus, packaging, flyers or business cards. The code encodes the same number and message as the link.</p></article>
+          <article><h3>Bulk links</h3><p>Export a whole contact list to CSV, with the <code>{name}</code> placeholder replaced by each person’s name so every message reads personally.</p></article>
+          <article><h3>No account</h3><p>Links are built in your browser. There is nothing to register, no password to remember and no limit on how many links or QR codes you generate.</p></article>
         </div>
       </div>
     </section>
@@ -395,12 +428,14 @@
         <h2 id="guide-heading">wa.me link format</h2>
         <p><code>https://wa.me/923001234567?text=Hello%20there</code></p>
         <p>The digits are the full international number. Everything after <code>?text=</code> is the URL-encoded message. Leading zeros and the plus sign must be removed.</p>
+        <p>Some older guides mention <code>api.whatsapp.com/send?phone=</code>. Both addresses open the same chat window; <code>wa.me</code> is shorter, easier to print and works on mobile and desktop. Spaces in a message become <code>%20</code>, so “Hello there” appears as <code>Hello%20there</code>. If you need a <code>+</code>, <code>&amp;</code> or <code>#</code> in the text, it has to be encoded too — which is why it is safer to write the message in the generator above and let it handle the conversion.</p>
       </div>
     </section>
 
     <section id="compare" aria-labelledby="compare-heading">
       <div class="wrap">
         <h2 id="compare-heading">Sharing a number or sharing a link</h2>
+        <p>Both get you to the same chat, but the experience for the customer is very different. A plain number asks them to save a contact before they can write anything; a link opens the conversation straight away.</p>
         <div class="scroll">
           <table>
             <thead>
@@ -415,6 +450,7 @@
               <tr><th scope="row">Message is already typed</th><td>No</td><td>Yes</td></tr>
               <tr><th scope="row">Works from a poster via QR</th><td>No</td><td>Yes</td></tr>
               <tr><th scope="row">Works from a website button</th><td>No</td><td>Yes</td></tr>
+              <tr><th scope="row">Clicks can be tracked with a shortener</th><td>No</td><td>Yes</td></tr>
             </tbody>
           </table>
         </div>
@@ -425,10 +461,11 @@
       <div class="wrap">
         <h2 id="mistakes-heading">Fix a link that doesn’t work</h2>
         <div class="grid">
-          <article><h3>Invalid number</h3><p>Check the country code and remove any leading zero.</p></article>
-          <article><h3>Wrong person</h3><p>Open the chat yourself before printing or sharing.</p></article>
-          <article><h3>Message cut off</h3><p>Characters such as &amp; and # must be encoded. This generator does it for you.</p></article>
+          <article><h3>Invalid number</h3><p>Check the country code and remove any leading zero. Numbers with spaces, dashes or brackets need cleaning before they will open a chat.</p></article>
+          <article><h3>Wrong person</h3><p>Open the chat yourself before printing or sharing. A single mistyped digit can send your greeting to a stranger.</p></article>
+          <article><h3>Message cut off</h3><p>Characters such as &amp; and # must be encoded. This generator does it for you, so copy the finished link instead of editing it by hand.</p></article>
         </div>
+        <p>If the page shows “phone number shared via url is invalid”, the number is either missing a country code or not registered on WhatsApp. If a scan fails, re-download the QR code in a darker colour and print it slightly larger. And if the chat opens without your text, check that the message still follows <code>?text=</code> in the address — anything pasted after it by mistake will break the link.</p>
       </div>
     </section>
 
@@ -436,6 +473,7 @@
       <div class="wrap">
         <h2 id="privacy-heading">Privacy and responsible use</h2>
         <p>This page doesn’t upload your numbers or messages to us. Only message people who expect to hear from you, since unsolicited bulk messaging can get an account banned. <a href="/privacy">Read the privacy policy</a>.</p>
+        <p>Links are assembled in your browser, and the history list is saved in local storage on your own device — clearing your browser data removes it. Remember that anyone who receives the link can see the number and the pre-filled message, so avoid putting personal details such as order values or addresses inside the greeting. Message people who have asked to hear from you, and keep bulk lists to customers who gave you their number.</p>
       </div>
     </section>
 
@@ -450,13 +488,15 @@
         <details><summary>Can I create a link for a WhatsApp Business number?</summary><p>Yes. The same wa.me format works for WhatsApp and WhatsApp Business numbers.</p></details>
         <details><summary>Can I link to a group with wa.me?</summary><p>No. Groups use separate invite links created inside WhatsApp.</p></details>
         <details><summary>Can I edit a link after sharing it?</summary><p>No. The number and message are part of the address, so create and share a new link.</p></details>
+        <details><summary>Can I use a wa.me link in an email or SMS?</summary><p>Yes. It is a normal web address, so it works in email, SMS, social posts and printed QR codes as long as the reader opens it on a device with WhatsApp installed.</p></details>
+        <details><summary>Is there a limit on the pre-filled message length?</summary><p>WhatsApp accepts long messages, but two or three lines are easier to read and usually get more replies. Very long text also makes the link awkward to print or paste.</p></details>
       </div>
     </section>
 
     <section id="start" class="band" aria-labelledby="start-heading">
       <div class="wrap">
         <h2 id="start-heading">Your next customer is one tap away</h2>
-        <p>Create your link and QR code now.</p>
+        <p>Create your link and QR code now. It takes less than a minute, costs nothing and needs no account — just a number and the first line you want your customer to send.</p>
         <a class="cta" href="#generator">Create my link</a>
       </div>
     </section>
